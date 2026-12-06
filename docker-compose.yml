@@ -1,0 +1,14 @@
+services:
+  tts:
+    build: .
+    ports:
+      - "8765:8765"
+    volumes:
+      - tts_torch_cache:/root/.cache/torch
+      - /run/user/1000/pulse:/run/user/1000/pulse:ro
+    environment:
+      - PULSE_SERVER=unix:/run/user/1000/pulse/native
+    restart: unless-stopped
+
+volumes:
+  tts_torch_cache:

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Send text to llmvoice TTS daemon for synthesis and playback."""
+import json
+import sys
+import os
+import urllib.request
+
+HOST = os.environ.get('LLMVOICE_HOST', 'localhost')
+PORT = os.environ.get('LLMVOICE_PORT', '8765')
+
+if len(sys.argv) < 2:
+    print('Usage: tts-notify <text>', file=sys.stderr)
+    sys.exit(1)
+
+text = ' '.join(sys.argv[1:])
+data = json.dumps({'text': text}).encode()
+req = urllib.request.Request(
+    f'http://{HOST}:{PORT}/speak',
+    data=data,
+    headers={'Content-Type': 'application/json'},
+)
+
+try:
+    urllib.request.urlopen(req, timeout=30)
+except Exception as e:
+    print(f'tts-notify: {e}', file=sys.stderr)
+    sys.exit(1)
