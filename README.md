@@ -18,10 +18,10 @@ llmvoice произносит краткую русскую фразу вслу�
 cd ~/projects/my/llmvoice
 
 # 1. Собрать образ
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose build
+docker compose build
 
 # 2. Запустить демона (модель загрузится один раз и останется в памяти)
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose up -d
+docker compose up -d
 
 # 3. Проверить, что сервер отвечает
 curl http://localhost:8765/health
@@ -29,7 +29,7 @@ curl http://localhost:8765/health
 
 # 4. Установить хост-утилиту (уже сделано, если ~/.local/bin в PATH)
 which tts-notify
-# → /home/iadfeshchm/.local/bin/tts-notify
+# → ~/.local/bin/tts-notify
 ```
 
 ## Использование
@@ -52,21 +52,17 @@ tts-notify "Необходимы уточнения"
 cd ~/projects/my/llmvoice
 
 # Запустить
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose up -d
+docker compose up -d
 
 # Остановить
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose down
+docker compose down
 
 # Статус
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose ps
+docker compose ps
 
 # Логи
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose logs
+docker compose logs
 ```
-
-> **Важно:** `env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME` нужен, потому что
-> в shell этой машины экспортированы переменные проекта zenonline, которые
-> ломают `docker compose` в других папках.
 
 ## Добавление в проекты агентов
 
@@ -82,7 +78,7 @@ env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose logs
 cd ~/projects/my/llmvoice
 
 # Остановить и удалить контейнер
-env -u COMPOSE_FILE -u COMPOSE_PROJECT_NAME docker compose down
+docker compose down
 
 # Удалить образ
 docker rmi llmvoice-tts
